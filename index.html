@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tan Zeytinyağı · Hebilli, Mersin</title>
+<meta name="claude:search" content="Bir zeytinyağı markasının tanıtım sitesi. Sayfa kaydırıldıkça zeytin bahçesinden hasada, taş değirmenden yağa ve şişeye uzanan tam ekran bir film ilerler. Koyu, sinematik görüntüler ve sade yazılar; ayrıca ürünler, hikâye ve kullanım sayfaları var.">
+<meta name="description" content="Tan Zeytinyağı: Mersin Akdeniz'in Hebilli köyünde, Toros eteğinde denize bakan bahçelerden; şafakta toplanıp aynı gün sıkılan natürel sızma zeytinyağı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <nav class="sol" aria-label="Site">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-liste">Menü</button>
+    <div class="menu-liste" id="menu-liste"><a href="hikayemiz.html">Hikâyemiz</a><a href="urunler.html">Ürünler</a><a href="kullanim.html">Kullanım</a></div>
+  </nav>
+  <a class="logo" href="#" aria-label="TAN, başa dön">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 28a11 11 0 0 1 22 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 28h38" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 33.5h16M20 39h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span class="wm">TAN</span>
+  </a>
+  <nav>
+    <a class="cta" href="#liste">İlk hasat listesi</a>
+  </nav>
+</header>
+
+<!-- Kaydırmalı akış: #story yüksekliği boyunca film yapışık kalır, kareler kaydırmayla ilerler -->
+<section id="story" aria-label="Hebilli'den şişeye">
+  <div class="film-wrap">
+    <div class="film" id="film" role="img" aria-label="Hebilli'de şafaktan şişeye: zeytin bahçesi, hasat, taş ve modern değirmen, sofra ve TAN şişesi">
+      <img class="still" id="still" alt="">
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div id="copy" aria-live="polite"></div>
+    <nav class="chapters" id="chapters" aria-label="Hikâye bölümleri"></nav>
+    <div class="progress" aria-hidden="true"><i id="fill"></i></div>
+  </div>
+</section>
+
+<dialog id="liste" class="liste" aria-labelledby="liste-baslik">
+  <button class="kapat" type="button" aria-label="Kapat">×</button>
+  <h2 id="liste-baslik">İlk hasat sınırlı olacak.</h2>
+  <p>İlk sezonun yağını bizi en başta tanıyanlarla paylaşacağız. Hasat başladığında haber verelim; bahçeye gelmek isteyenleri de çağıralım.</p>
+  <form id="form" novalidate>
+      <label for="ad">Adınız<input id="ad" name="ad" autocomplete="name" required></label>
+      <label for="iletisim">Telefon ya da e-posta<input id="iletisim" name="iletisim" required></label>
+      <label for="ilgi">Sizi en çok ne ilgilendiriyor?
+        <select id="ilgi" name="ilgi"><option>İlk hasattan yağ</option><option>Hasat gününe katılmak</option><option>Restoran ya da toplu alım</option><option>Sadece haberdar olmak</option></select>
+      </label>
+      <button type="submit">Listeye yazıl</button>
+      <p id="thanks" role="status" hidden>Teşekkürler, hasat başladığında haber vereceğiz.</p>
+    </form>
+  <p class="note">Bilgileriniz yalnızca hasat haberi için kullanılır.</p>
+</dialog>
+
+<footer class="foot">
+  <b>Tan Zeytinyağı</b>
+  <span>Hebilli · Akdeniz · Mersin</span>
+  <span>Instagram ve iletişim bilgileri eklenecek</span>
+  <nav class="foot-nav" aria-label="Sayfalar"><a href="index.html">Ana sayfa</a><a href="hikayemiz.html">Hikâyemiz</a><a href="urunler.html">Ürünler</a><a href="kullanim.html">Kullanım</a></nav>
+  <span class="ai-not">Sitedeki görüntüler yapay zekâ ile üretilmiştir.</span>
+</footer>
+
+<script src="js/scenes.js"></script>
+<script src="js/main.js"></script>
+<script src="js/liste.js"></script>
+</body>
+</html>
