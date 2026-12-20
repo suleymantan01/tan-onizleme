@@ -88,7 +88,7 @@ body.past-film .top{background:rgba(23,26,18,.92)}
 
 /* Telefon / dikey ekran: film tam ekran; yazı görüntünün içinde sol altta, bölüm çizgisi sağ kenarda */
 @media (max-aspect-ratio:1/1), (max-width:699px){
-  .film{will-change:transform}
+  .film{will-change:transform;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 16%);mask-image:linear-gradient(0deg,transparent 0,#000 16%)}
   .shade{background:linear-gradient(0deg,rgba(12,14,9,.88) 0%,rgba(12,14,9,.6) 22%,rgba(12,14,9,0) 48%),linear-gradient(180deg,rgba(12,14,9,.6) 0%,rgba(12,14,9,0) 17%)}
   #copy{bottom:calc(96px + env(safe-area-inset-bottom));padding:0}
   .copy{left:22px;right:58px;transition:none;transform:none}
@@ -100,6 +100,14 @@ body.past-film .top{background:rgba(23,26,18,.92)}
   .rail b{position:absolute;left:-4px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#1b1e15;border:1.5px solid rgba(243,238,226,.7);transition:background .3s,border-color .3s,transform .3s}
   .rail b.gecti{background:var(--dawn);border-color:var(--dawn)}
   .rail b.on{transform:scale(1.35)}
+}
+@media (max-aspect-ratio:1/1) and (max-height:720px){
+  #copy{bottom:calc(70px + env(safe-area-inset-bottom))}
+  .copy h1,.copy h2{font-size:clamp(30px,9vw,40px)}
+  .copy p{font-size:14.5px;line-height:1.45}
+  .copy .btn{margin-top:12px;padding:12px 20px}
+  .ipucu{gap:6px;bottom:calc(16px + env(safe-area-inset-bottom))}
+  .ipucu i{height:24px}
 }
 
 @media (min-aspect-ratio:1/1) and (min-width:700px){

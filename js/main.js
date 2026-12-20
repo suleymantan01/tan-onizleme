@@ -33,11 +33,13 @@
   try { meta = await (await fetch("assets/film.json")).json(); } catch {}
   const total = meta[set].frames;
   // Bölüm k → filmde oran (0..1). Videolar farklı uzunlukta olabilir: assets/film.json "bounds".
-  const bounds = meta.bounds && meta.bounds.length === scenes.length ? meta.bounds : scenes.map((_, k) => k / steps);
+  const B = set === "m" && meta.mbounds ? meta.mbounds : meta.bounds;  // telefon filmi (dikey) kendi sınırlarını taşır
+  const bounds = B && B.length === scenes.length ? B : scenes.map((_, k) => k / steps);
   const frac = t => { const k = Math.min(steps - 1, Math.floor(t)); return bounds[k] + (bounds[k + 1] - bounds[k]) * (t - k); };
 
   // Telefon kırpma odağı: film oranı (0..1) → kaynakta yatay odak (0..1)
-  const filmLen = meta.d.frames / meta.d.fps || 1, F = meta.focus || [[0, 0.5]];
+  const portrait = set === "m" && meta.m && meta.m.aspect === "9:16";  // dikey film: kırpma odağı gerekmez
+  const filmLen = meta.d.frames / meta.d.fps || 1, F = portrait ? [[0, 0.5]] : meta.focus || [[0, 0.5]];
   const focusAt = f => { const t = f * filmLen; let k = 0; while (k < F.length - 1 && F[k + 1][0] <= t) k++; const a = F[k], b = F[k + 1] || a; return b[0] === a[0] ? a[1] : a[1] + (b[1] - a[1]) * Math.min(1, (t - a[0]) / (b[0] - a[0])); };
 
   // Durak kareleri önceden yüklenir.
@@ -56,7 +58,7 @@
     const seek = time => { if (v.seeking) { pending = time; return; } if (Math.abs(v.currentTime - time) > 0.02) v.currentTime = time; };
     show = t => { if (v.readyState >= 1 && v.duration) seek(Math.min(v.duration - 0.05, frac(t) * v.duration)); };
   } else {
-    // Telefon: tam yatay kareler (1120x630) tuvale çizilir; kırpma sahnenin odağına göre (film.json "focus").
+    // Telefon: dikey (9:16) film kareleri tuvale çizilir (yatay kareler varsa kırpma film.json "focus" odağına göre).
     // Bellek: kareler sıkıştırılmış Blob olarak tutulur, yalnızca ekrandakinin çevresi çözülür (iPhone'da takılmayı önler).
     const c = document.createElement("canvas");
     film.prepend(c);
@@ -139,7 +141,10 @@
         c.classList.toggle("on", v > 0.6);
       });
       const fr = pos - Math.floor(pos);
-      film.style.transform = fr > 0 && pos < steps ? `scale(${(1 + 0.06 * Math.sin(Math.PI * fr)).toFixed(4)})` : "";
+      const zoom = fr > 0 && pos < steps ? 1 + 0.06 * Math.sin(Math.PI * fr) : 1;
+      // Son bölüm: şişeye varırken görüntü hafifçe yükselir, yazı altta açılan koyu zemine oturur (etiket açık kalır)
+      const e = Math.min(1, Math.max(0, (pos - (steps - 1) - 0.55) / 0.45)), lift = e * e * (3 - 2 * e) * 15;
+      film.style.transform = zoom !== 1 || lift ? `translate3d(0,${(-lift).toFixed(2)}%,0) scale(${zoom.toFixed(4)})` : "";
       const near = Math.round(uS);
       ticks.forEach((t, j) => { t.classList.toggle("gecti", uS >= j - HOLD); t.classList.toggle("on", j === near && Math.abs(uS - near) < HOLD); });
       railfill.style.transform = `scaleY(${(uS / steps).toFixed(4)})`;
