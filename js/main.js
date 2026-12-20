@@ -11,6 +11,8 @@
   const copy = document.getElementById("copy");
   const nav = document.getElementById("chapters");
   const fill = document.getElementById("fill");
+  const rail = document.getElementById("rail"), railfill = document.getElementById("railfill");
+  const hint = document.getElementById("ipucu");
   const set = matchMedia("(min-aspect-ratio: 1/1) and (min-width: 700px)").matches ? "d" : "m";
   const HOLD = 0.16; // her bölüm durağının yarı genişliği (bölüm aralığının oranı): bu aralıkta film durur, yazı okunur
 
@@ -23,6 +25,8 @@
     </div>`).join("");
   nav.innerHTML = scenes.map((s, i) => `<a href="#" data-i="${i}">${s.nav}</a>`).join("");
   const copies = [...copy.children];
+  rail.insertAdjacentHTML("beforeend", scenes.map((_, k) => `<b style="top:${(k / steps * 100).toFixed(2)}%"></b>`).join(""));
+  const ticks = [...rail.querySelectorAll("b")];
   const links = [...nav.querySelectorAll("a")];
 
   let meta = { d: { fps: 24, frames: 0 }, m: { fps: 15, frames: 0 } };
@@ -106,28 +110,54 @@
     return k + Math.min(1, Math.max(0, (f - HOLD) / (1 - 2 * HOLD)));
   };
   let target = 0, pos = 0, active = -2, lastY = scrollY, dir = 1, idle, snapping = false;
+  let uT = 0, uS = 0, moved = 0, firstDone = false;            // ham kaydırma konumu (hedef/yumuşatılmış), son kaydırma anı
   const stopY = k => { const r = story.getBoundingClientRect(); return scrollY + r.top + (r.height - innerHeight) * (k / steps); };
   // Kaydırma bırakılınca en yakın durağa yerleş (gidiş yönüne öncelik vererek); devam edince geçiş sürer.
   function onScroll() {
     if (scrollY !== lastY && !snapping) dir = scrollY > lastY ? 1 : -1;
-    lastY = scrollY;
     const r = story.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-    target = toFilm(p * steps);
+    uT = p * steps; target = toFilm(uT);
+    if (scrollY !== lastY || moved) moved = performance.now();
+    if (p > 0.01) firstDone = true;
     fill.style.transform = `scaleX(${p})`;
     document.body.classList.toggle("past-film", r.bottom < innerHeight * 0.5);
+    lastY = scrollY;
   }
   // Yumuşatma: konum hedefe her karede biraz yaklaşır → ani kaydırmalar video gibi akar.
   function tick() {
     pos += (target - pos) * 0.2;                                   // yalnızca yumuşatma; kaydırma durunca film de durur
     if (Math.abs(target - pos) < 0.0005) pos = target;
+    uS += (uT - uS) * 0.2; if (Math.abs(uT - uS) < 0.0005) uS = uT;
     show(pos);
-    // Yazı, film durağa gerçekten vardığında görünür
-    const near = Math.round(pos), kk = Math.abs(pos - near) < 0.03 ? near : -1;
-    if (kk !== active) {
-      active = kk;
-      copies.forEach((c, j) => c.classList.toggle("on", j === kk));
-      if (kk >= 0) links.forEach((a, j) => a.classList.toggle("on", j === kk));
+    if (set === "m") {
+      // Telefon: yazı parmağa bağlı kayar ve solar; geçişte kamera hafifçe yaklaşır → kaydırma hissedilir
+      copies.forEach((c, j) => {
+        const d = uS - j, v = Math.min(1, Math.max(0, (HOLD + 0.07 - Math.abs(d)) / 0.1));
+        c.style.opacity = v.toFixed(3);
+        c.style.transform = `translate3d(0,${(-d * 170).toFixed(1)}px,0)`;
+        c.classList.toggle("on", v > 0.6);
+      });
+      const fr = pos - Math.floor(pos);
+      film.style.transform = fr > 0 && pos < steps ? `scale(${(1 + 0.06 * Math.sin(Math.PI * fr)).toFixed(4)})` : "";
+      const near = Math.round(uS);
+      ticks.forEach((t, j) => { t.classList.toggle("gecti", uS >= j - HOLD); t.classList.toggle("on", j === near && Math.abs(uS - near) < HOLD); });
+      railfill.style.transform = `scaleY(${(uS / steps).toFixed(4)})`;
+    } else {
+      // Yazı, film durağa gerçekten vardığında görünür
+      const near = Math.round(pos), kk = Math.abs(pos - near) < 0.03 ? near : -1;
+      if (kk !== active) {
+        active = kk;
+        copies.forEach((c, j) => c.classList.toggle("on", j === kk));
+        if (kk >= 0) links.forEach((a, j) => a.classList.toggle("on", j === kk));
+      }
+    }
+    // Kaydırma ipucu: bir durakta bekleniyorsa (son bölüm hariç) "Kaydırın" belirir
+    {
+      const k = Math.round(uS), atStop = Math.abs(uS - k) < HOLD && k < steps;
+      const quiet = performance.now() - moved > 900;
+      hint.classList.toggle("on", atStop && quiet);
+      hint.classList.toggle("ilk", atStop && quiet && !firstDone);
     }
     const k = Math.round(pos);
     const rest = Math.abs(pos - k) < 0.002 && pos === target;

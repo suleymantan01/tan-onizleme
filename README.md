@@ -1,3 +1,3 @@
-# Tan Zeytinyağı · önizleme
+# Tan Zeytinyağı
 
-Yalnızca önizleme içindir; arama motorlarına kapalıdır. Görseller yapay zekâ ile üretilmiştir.
+Sitenin yayın kopyası. Kaynak ayrı tutulur; bu depo scripts/yayinla.sh ile güncellenir. Görseller yapay zekâ ile üretilmiştir.
