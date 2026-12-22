@@ -222,3 +222,17 @@ body.sayfa .top{background:rgba(23,26,18,.94)}
   .bolum.iki.ters figure{order:2}
   .kartlar{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Ana sayfa Ramazan bandı (yazılar) */
+.ramazan-bant{scroll-margin-top:90px;position:relative;z-index:3;background:var(--bg);color:var(--ink);padding:clamp(56px,9vw,110px) max(5vw,16px)}
+.ramazan-bant[hidden]{display:none}
+.bant-ic{max-width:1200px;margin:0 auto}
+.ramazan-bant h2{font:400 clamp(40px,6vw,72px)/1.02 var(--serif);margin:0 0 .25em}
+.bant-giris{max-width:46ch;color:var(--mute);margin:0 0 28px}
+.kartlar article.gorselli{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.gorselli img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gorselli .ic{padding:20px 22px 6px}
+.gorselli h3 a{color:inherit;text-decoration:none}
+.gorselli .oku{color:var(--clay);font-weight:600;text-decoration:none}
+.ramazan-bant .tum{margin:26px 0 0}
+.ramazan-bant .tum a{color:var(--ink);font-weight:600}

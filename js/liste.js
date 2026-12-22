@@ -22,3 +22,7 @@
     list.addEventListener("click", e => { if (e.target.closest("a")) { list.classList.remove("acik"); btn.setAttribute("aria-expanded", false); } });
   }
 }
+
+// Süreli bölümler: data-bitis="YYYY-AA-GG" günü geldiğinde gizlenir (ör. Ramazan bandı)
+{ const bugun = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll("[data-bitis]").forEach(el => { if (bugun >= el.dataset.bitis) el.hidden = true; }); }
